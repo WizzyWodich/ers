@@ -1,3 +1,4 @@
+@implements IDisposable
 @inject Localizer L
 @inject IJSRuntime JS
 
@@ -37,6 +38,11 @@ else
 
 @code {
     [Parameter] public bool Compact { get; set; }
+
+    protected override void OnInitialized()
+    {
+        L.OnChange += OnLanguageChanged;
+    }
 
     protected override async Task OnAfterRenderAsync(bool firstRender)
     {
@@ -79,5 +85,15 @@ else
 
         await Task.Delay(150);
         await JS.InvokeVoidAsync("ersLoader.hide");
+    }
+
+    private void OnLanguageChanged()
+    {
+        InvokeAsync(StateHasChanged);
+    }
+
+    public void Dispose()
+    {
+        L.OnChange -= OnLanguageChanged;
     }
 }

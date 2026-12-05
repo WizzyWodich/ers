@@ -10,6 +10,8 @@ builder.Services.AddRazorComponents()
 builder.Services.AddScoped<ExcelExportService>();
 builder.Services.AddScoped<FileSaver>();
 builder.Services.AddScoped<Localizer>();
+builder.Services.AddScoped<AdminSettingsService>();
+builder.Services.AddScoped<ThemePreferenceService>();
 
 var app = builder.Build();
 

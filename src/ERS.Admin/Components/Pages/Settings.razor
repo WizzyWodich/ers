@@ -1,0 +1,198 @@
+@page "/settings"
+@implements IDisposable
+@inject Localizer L
+@inject AdminSettingsService SettingsService
+
+<PageTitle>@L["settings.title"]</PageTitle>
+
+<div class="p-5 sm:p-6 lg:p-8 max-w-4xl">
+    <div class="mb-6">
+        <h1 class="text-2xl font-semibold tracking-tight">@L["settings.title"]</h1>
+        <p class="text-sm text-slate-500 dark:text-zinc-500 mt-1">@L["settings.subtitle"]</p>
+    </div>
+
+    @if (_saved)
+    {
+        <div class="mb-4 h-9 px-3 inline-flex items-center rounded-lg
+                    bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 text-sm font-medium">
+            @L["settings.saved"]
+        </div>
+    }
+
+    <div class="space-y-4">
+        <section class="rounded-lg border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 overflow-hidden">
+            <div class="px-5 py-4 border-b border-slate-200 dark:border-zinc-800">
+                <h2 class="text-sm font-semibold">@L["settings.appearance"]</h2>
+            </div>
+            <div>
+                <div class="px-5 py-4 flex items-center justify-between gap-6 border-b border-slate-100 dark:border-zinc-800">
+                    <span class="text-sm text-slate-700 dark:text-zinc-300">@L["settings.language"]</span>
+                    <LanguageSwitcher />
+                </div>
+                <div class="px-5 py-4 flex items-center justify-between gap-6">
+                    <span class="text-sm text-slate-700 dark:text-zinc-300">@L["settings.theme"]</span>
+                    <ThemeToggle />
+                </div>
+            </div>
+        </section>
+
+        <section class="rounded-lg border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 overflow-hidden">
+            <div class="px-5 py-4 border-b border-slate-200 dark:border-zinc-800">
+                <h2 class="text-sm font-semibold">@L["settings.navigation"]</h2>
+            </div>
+            <div>
+                <div class="px-5 py-4 grid sm:grid-cols-[minmax(0,200px)_minmax(0,1fr)] items-center gap-3 border-b border-slate-100 dark:border-zinc-800">
+                    <label class="text-sm text-slate-700 dark:text-zinc-300" for="start-page">@L["settings.startPage"]</label>
+                    <select id="start-page" @bind="StartPage" @bind:after="SaveSettings"
+                            class="h-9 max-w-full sm:max-w-xs w-full rounded-lg border border-slate-200 dark:border-zinc-700
+                                   bg-white dark:bg-zinc-900 px-3 text-sm outline-none
+                                   focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20">
+                        <option value="@AdminStartPage.Schedule">@L["settings.startPageSchedule"]</option>
+                        <option value="@AdminStartPage.WeekDesk">@L["settings.startPageWeekDesk"]</option>
+                        <option value="@AdminStartPage.Overrides">@L["settings.startPageOverrides"]</option>
+                    </select>
+                </div>
+                <div class="px-5 py-4 grid sm:grid-cols-[minmax(0,200px)_minmax(0,1fr)] items-center gap-3">
+                    <span class="text-sm text-slate-700 dark:text-zinc-300">@L["settings.timeFormat"]</span>
+                    <div class="inline-flex w-fit rounded-lg border border-slate-200 dark:border-zinc-700 p-0.5">
+                        <button @onclick="() => SetTimeFormat(AdminTimeFormat.TwentyFourHour)"
+                                class="px-3 h-8 rounded-md text-xs font-semibold transition-colors
+                                       @(TimeFormat == AdminTimeFormat.TwentyFourHour ? "bg-slate-100 dark:bg-zinc-800 text-slate-900 dark:text-zinc-100" : "text-slate-500 dark:text-zinc-500")">
+                            @L["settings.time24"]
+                        </button>
+                        <button @onclick="() => SetTimeFormat(AdminTimeFormat.TwelveHour)"
+                                class="px-3 h-8 rounded-md text-xs font-semibold transition-colors
+                                       @(TimeFormat == AdminTimeFormat.TwelveHour ? "bg-slate-100 dark:bg-zinc-800 text-slate-900 dark:text-zinc-100" : "text-slate-500 dark:text-zinc-500")">
+                            @L["settings.time12"]
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section title="@L["layout.comingSoon"]"
+                 aria-disabled="true"
+                 class="rounded-lg border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 overflow-hidden cursor-not-allowed select-none">
+            <div class="px-5 py-4 border-b border-slate-200 dark:border-zinc-800 flex items-center justify-between">
+                <h2 class="text-sm font-semibold">@L["settings.notifications"]</h2>
+                <span class="inline-flex items-center gap-1.5 text-xs text-slate-400 dark:text-zinc-500">
+                    <LockClosedIcon class="w-3.5 h-3.5" />
+                    @L["layout.comingSoon"]
+                </span>
+            </div>
+            <div class="blur-[2px] opacity-45 pointer-events-none">
+                <SettingToggle LabelKey="settings.scheduleNotifications"
+                               HintKey="settings.scheduleNotificationsHint"
+                               IsOn="ScheduleNotifications"
+                               Disabled="true"
+                               OnToggle="ToggleScheduleNotifications" />
+                <SettingToggle LabelKey="settings.overrideNotifications"
+                               HintKey="settings.overrideNotificationsHint"
+                               IsOn="OverrideNotifications"
+                               Disabled="true"
+                               OnToggle="ToggleOverrideNotifications" />
+            </div>
+        </section>
+
+        <section title="@L["layout.comingSoon"]"
+                 aria-disabled="true"
+                 class="rounded-lg border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 overflow-hidden cursor-not-allowed select-none">
+            <div class="px-5 py-4 border-b border-slate-200 dark:border-zinc-800 flex items-center justify-between">
+                <h2 class="text-sm font-semibold">@L["settings.scheduleView"]</h2>
+                <span class="inline-flex items-center gap-1.5 text-xs text-slate-400 dark:text-zinc-500">
+                    <LockClosedIcon class="w-3.5 h-3.5" />
+                    @L["layout.comingSoon"]
+                </span>
+            </div>
+            <div class="blur-[2px] opacity-45 pointer-events-none">
+                <SettingToggle LabelKey="settings.showCancelled"
+                               HintKey="settings.showCancelledHint"
+                               IsOn="ShowCancelled"
+                               Disabled="true"
+                               OnToggle="ToggleShowCancelled" />
+            </div>
+        </section>
+    </div>
+</div>
+
+@code {
+    private AdminStartPage StartPage { get; set; } = AdminStartPage.Schedule;
+    private AdminTimeFormat TimeFormat { get; set; } = AdminTimeFormat.TwentyFourHour;
+    private bool ScheduleNotifications { get; set; } = true;
+    private bool OverrideNotifications { get; set; } = true;
+    private bool ShowCancelled { get; set; } = true;
+    private bool _saved;
+
+    protected override void OnInitialized()
+    {
+        L.OnChange += OnLanguageChanged;
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (!firstRender) return;
+
+        var settings = await SettingsService.LoadAsync();
+        StartPage = settings.StartPage;
+        TimeFormat = settings.TimeFormat;
+        ScheduleNotifications = settings.ScheduleNotifications;
+        OverrideNotifications = settings.OverrideNotifications;
+        ShowCancelled = settings.ShowCancelledPairs;
+        StateHasChanged();
+    }
+
+    private async Task SetTimeFormat(AdminTimeFormat format)
+    {
+        TimeFormat = format;
+        await SaveSettings();
+    }
+
+    private Task ToggleScheduleNotifications() =>
+        ToggleSetting(() => ScheduleNotifications = !ScheduleNotifications);
+
+    private Task ToggleOverrideNotifications() =>
+        ToggleSetting(() => OverrideNotifications = !OverrideNotifications);
+
+    private Task ToggleShowCancelled() =>
+        ToggleSetting(() => ShowCancelled = !ShowCancelled);
+
+    private async Task ToggleSetting(Action toggle)
+    {
+        toggle();
+        await SaveSettings();
+    }
+
+    private async Task SaveSettings()
+    {
+        var settings = new AdminSettings
+        {
+            StartPage = StartPage,
+            TimeFormat = TimeFormat,
+            ScheduleNotifications = ScheduleNotifications,
+            OverrideNotifications = OverrideNotifications,
+            ShowCancelledPairs = ShowCancelled
+        };
+
+        await SettingsService.SaveAsync(settings);
+        await ShowSaved();
+    }
+
+    private async Task ShowSaved()
+    {
+        _saved = true;
+        StateHasChanged();
+        await Task.Delay(1400);
+        _saved = false;
+        await InvokeAsync(StateHasChanged);
+    }
+
+    private void OnLanguageChanged()
+    {
+        InvokeAsync(StateHasChanged);
+    }
+
+    public void Dispose()
+    {
+        L.OnChange -= OnLanguageChanged;
+    }
+}

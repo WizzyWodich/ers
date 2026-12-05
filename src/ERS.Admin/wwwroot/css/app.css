@@ -1,7 +1,5 @@
 @import "tailwindcss";
-
 @custom-variant dark (&:where(.dark, .dark *));
-
 @theme {
     --color-white: #FBF9F5;
     --color-slate-50: #F5F2EB;

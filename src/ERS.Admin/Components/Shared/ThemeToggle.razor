@@ -1,5 +1,7 @@
+@implements IDisposable
 @inject IJSRuntime JS
 @inject Localizer L
+@inject ThemePreferenceService ThemePreference
 
 @if (Compact)
 {
@@ -49,28 +51,33 @@ else
 
     private bool isDarkMode;
 
+    protected override void OnInitialized()
+    {
+        ThemePreference.Changed += OnThemeChanged;
+    }
+
     protected override async Task OnAfterRenderAsync(bool firstRender)
     {
         if (!firstRender) return;
 
-        var stored = await JS.InvokeAsync<string?>("ersAdminTheme.getStored");
-
-        if (stored == "dark")
-            isDarkMode = true;
-        else if (stored == "light")
-            isDarkMode = false;
-        else
-            isDarkMode = await JS.InvokeAsync<bool>("ersAdminTheme.isSystemDark");
-
-        await JS.InvokeVoidAsync("ersAdminTheme.apply", isDarkMode);
-
+        await ThemePreference.InitializeAsync();
+        isDarkMode = ThemePreference.IsDark;
         StateHasChanged();
     }
 
     private async Task ToggleTheme()
     {
-        isDarkMode = !isDarkMode;
-        await JS.InvokeVoidAsync("ersAdminTheme.applySmooth", isDarkMode);
-        await JS.InvokeVoidAsync("ersAdminTheme.setStored", isDarkMode ? "dark" : "light");
+        await ThemePreference.SetDarkAsync(!ThemePreference.IsDark);
+    }
+
+    private void OnThemeChanged()
+    {
+        isDarkMode = ThemePreference.IsDark;
+        InvokeAsync(StateHasChanged);
+    }
+
+    public void Dispose()
+    {
+        ThemePreference.Changed -= OnThemeChanged;
     }
 }

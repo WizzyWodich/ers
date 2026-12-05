@@ -1,28 +1,37 @@
 @inject Localizer L
+@inject NavigationManager Navigation
 
-<details class="group" style="position: relative;">
-    <summary class="flex items-center justify-center xl:justify-start gap-2.5
-                    px-1 xl:px-2 py-1.5 rounded-lg
+<details class="group relative w-full">
+    <!-- Кнопка профиля (summary) -->
+    <summary class="@(IsCollapsed ? "flex justify-center px-0" : "flex items-center justify-start gap-3 px-2") py-1.5 rounded-lg w-full
                     hover:bg-slate-100 dark:hover:bg-zinc-900
                     transition-colors cursor-pointer list-none
                     [&::-webkit-details-marker]:hidden">
-        <div class="w-7 h-7 shrink-0 rounded-full bg-gradient-to-br from-emerald-500 to-teal-600
+        <div class="w-8 h-8 shrink-0 rounded-full bg-gradient-to-br from-emerald-500 to-teal-600
                     flex items-center justify-center text-[10px] font-semibold text-white">
             ВП
         </div>
-        <div class="min-w-0 flex-1 hidden xl:block">
-            <p class="text-xs font-medium truncate">Волков Павел</p>
-            <p class="text-[10px] text-slate-500 dark:text-zinc-500 truncate">pavel@college.ua</p>
-        </div>
-        <ChevronDownIcon class="w-3.5 h-3.5 shrink-0 text-slate-400 dark:text-zinc-500 hidden xl:block transition-transform duration-200 group-open:rotate-180" />
+        @if (!IsCollapsed)
+        {
+            <div class="min-w-0 flex-1 text-left">
+                <p class="text-xs font-medium truncate">Волков Павел</p>
+                <p class="text-[10px] text-slate-500 dark:text-zinc-500 truncate">pavel@college.ua</p>
+            </div>
+            <ChevronDownIcon class="w-3.5 h-3.5 shrink-0 text-slate-400 dark:text-zinc-500 transition-transform duration-200 group-open:rotate-180" />
+        }
     </summary>
 
+    <!-- Само выпадающее меню -->
     <div class="rounded-xl bg-white dark:bg-zinc-900
                 border border-slate-200 dark:border-zinc-800
                 shadow-2xl shadow-black/10 dark:shadow-black/60
-                overflow-hidden"
-         style="position: absolute; bottom: 100%; left: 0; width: 256px; margin-bottom: 8px; z-index: 50;">
+                overflow-hidden transition-all"
+         style="position: absolute; z-index: 100; width: 256px;
+                @(IsCollapsed 
+                    ? "left: calc(100% + 12px); bottom: 0;" 
+                    : "bottom: calc(100% + 8px); left: 0;")">
 
+        <!-- Шапка меню -->
         <div class="px-4 py-3 border-b border-slate-100 dark:border-zinc-800">
             <div class="flex items-start gap-3">
                 <div class="w-10 h-10 shrink-0 rounded-full bg-gradient-to-br from-emerald-500 to-teal-600
@@ -41,6 +50,7 @@
             </div>
         </div>
 
+        <!-- Пункты меню -->
         <div class="py-1">
             <button disabled title="@L["layout.comingSoon"]"
                     class="w-full flex items-center gap-2.5 px-4 py-2 text-sm text-left
@@ -58,13 +68,15 @@
                 <LockClosedIcon class="w-3.5 h-3.5 shrink-0" />
             </button>
 
-            <button class="w-full flex items-center gap-2.5 px-4 py-2 text-sm text-left
+            <button @onclick="OpenSettings"
+                    class="w-full flex items-center gap-2.5 px-4 py-2 text-sm text-left
                            hover:bg-slate-50 dark:hover:bg-zinc-800/60 transition-colors">
                 <Cog6ToothIcon class="w-4 h-4 shrink-0 text-slate-400 dark:text-zinc-500" />
                 <span class="flex-1">@L["profile.settings"]</span>
             </button>
         </div>
 
+        <!-- Выход -->
         <div class="border-t border-slate-100 dark:border-zinc-800 py-1">
             <button class="w-full flex items-center gap-2.5 px-4 py-2 text-sm text-left
                            text-red-600 dark:text-red-400
@@ -75,3 +87,12 @@
         </div>
     </div>
 </details>
+
+@code {
+    [Parameter] public bool IsCollapsed { get; set; }
+
+    private void OpenSettings()
+    {
+        Navigation.NavigateTo("/settings");
+    }
+}

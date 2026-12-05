@@ -1,41 +1,47 @@
 @inject Localizer L
 
-<nav class="flex-1 overflow-y-auto px-2 xl:px-3 py-4 space-y-1">
+@{
+    var navBase = "w-full flex items-center py-2.5 rounded-lg text-sm transition-colors text-slate-600 dark:text-zinc-400 hover:bg-slate-100 dark:hover:bg-zinc-900 hover:text-slate-900 dark:hover:text-zinc-100 [&.active]:bg-blue-500/10 [&.active]:text-blue-600 dark:[&.active]:text-blue-400 [&.active]:font-medium";
+    var navFlex = IsCollapsed
+        ? "justify-center px-0"
+        : "justify-start gap-3 px-3";
+    var navLinkClass = $"{navBase} {navFlex}";
+}
+
+<nav class="flex-1 overflow-y-auto px-2 py-4 space-y-1 w-full">
 
     <NavLink href="/" Match="NavLinkMatch.All"
              title="@L["nav.schedule"]"
-             class="flex items-center justify-center xl:justify-start gap-2.5
-                    px-2 xl:px-3 py-2 rounded-lg text-sm transition-colors
-                    text-slate-600 dark:text-zinc-400
-                    hover:bg-slate-100 dark:hover:bg-zinc-900
-                    hover:text-slate-900 dark:hover:text-zinc-100
-                    [&.active]:bg-blue-500/10 [&.active]:text-blue-600 dark:[&.active]:text-blue-400 [&.active]:font-medium">
-        <CalendarDaysIcon class="w-4 h-4 shrink-0" />
-        <span class="hidden xl:inline truncate">@L["nav.schedule"]</span>
+             class="@navLinkClass">
+        <CalendarDaysIcon class="w-5 h-5 shrink-0" />
+        @if (!IsCollapsed)
+        {
+            <span class="truncate">@L["nav.schedule"]</span>
+        }
     </NavLink>
 
     <NavLink href="/week-desk"
              title="@L["nav.weekDesk"]"
-             class="flex items-center justify-center xl:justify-start gap-2.5
-                    px-2 xl:px-3 py-2 rounded-lg text-sm transition-colors
-                    text-slate-600 dark:text-zinc-400
-                    hover:bg-slate-100 dark:hover:bg-zinc-900
-                    hover:text-slate-900 dark:hover:text-zinc-100
-                    [&.active]:bg-blue-500/10 [&.active]:text-blue-600 dark:[&.active]:text-blue-400 [&.active]:font-medium">
-        <Squares2x2Icon class="w-4 h-4 shrink-0" />
-        <span class="hidden xl:inline truncate">@L["nav.weekDesk"]</span>
+             class="@navLinkClass">
+        <Squares2x2Icon class="w-5 h-5 shrink-0" />
+        @if (!IsCollapsed)
+        {
+            <span class="truncate">@L["nav.weekDesk"]</span>
+        }
     </NavLink>
 
     <NavLink href="/overrides"
              title="@L["nav.overrides"]"
-             class="flex items-center justify-center xl:justify-start gap-2.5
-                    px-2 xl:px-3 py-2 rounded-lg text-sm transition-colors
-                    text-slate-600 dark:text-zinc-400
-                    hover:bg-slate-100 dark:hover:bg-zinc-900
-                    hover:text-slate-900 dark:hover:text-zinc-100
-                    [&.active]:bg-blue-500/10 [&.active]:text-blue-600 dark:[&.active]:text-blue-400 [&.active]:font-medium">
-        <ArrowPathIcon class="w-4 h-4 shrink-0" />
-        <span class="hidden xl:inline truncate">@L["nav.overrides"]</span>
+             class="@navLinkClass">
+        <ArrowPathIcon class="w-5 h-5 shrink-0" />
+        @if (!IsCollapsed)
+        {
+            <span class="truncate">@L["nav.overrides"]</span>
+        }
     </NavLink>
 
 </nav>
+
+@code {
+    [Parameter] public bool IsCollapsed { get; set; }
+}

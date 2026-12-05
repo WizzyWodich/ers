@@ -1,0 +1,33 @@
+@inject Localizer L
+
+<div class="px-5 py-4 flex items-center justify-between gap-6 border-b border-slate-100 dark:border-zinc-800 last:border-b-0
+            @(Disabled ? "opacity-50 cursor-not-allowed select-none" : "")">
+    <div class="min-w-0">
+        <p class="text-sm font-medium text-slate-700 dark:text-zinc-300">@L[LabelKey]</p>
+        @if (!string.IsNullOrEmpty(HintKey))
+        {
+            <p class="text-xs text-slate-500 dark:text-zinc-500 mt-0.5">@L[HintKey]</p>
+        }
+    </div>
+    <button type="button"
+            role="switch"
+            aria-checked="@IsOn"
+            disabled="@Disabled"
+            @onclick="Toggle"
+            class="relative w-11 h-6 shrink-0 rounded-full transition-colors
+                   @(IsOn ? "bg-blue-500" : "bg-slate-200 dark:bg-zinc-700")">
+        <span class="absolute top-1 left-1 w-4 h-4 rounded-full bg-white dark:bg-zinc-100 shadow-sm
+                     transition-transform duration-200
+                     @(IsOn ? "translate-x-5" : "translate-x-0")"></span>
+    </button>
+</div>
+
+@code {
+    [Parameter, EditorRequired] public string LabelKey { get; set; } = "";
+    [Parameter] public string? HintKey { get; set; }
+    [Parameter] public bool IsOn { get; set; }
+    [Parameter] public bool Disabled { get; set; }
+    [Parameter] public EventCallback OnToggle { get; set; }
+
+    private Task Toggle() => OnToggle.InvokeAsync();
+}

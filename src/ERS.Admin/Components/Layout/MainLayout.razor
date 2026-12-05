@@ -8,42 +8,59 @@
 <div @key="L.Current"
      class="h-screen flex bg-slate-50 dark:bg-zinc-950 text-slate-900 dark:text-zinc-100 transition-colors duration-300">
 
-    <aside class="w-16 xl:w-60 2xl:w-64 shrink-0 h-screen
+    <aside class="@(_isCollapsed ? "w-[72px]" : "w-64") shrink-0 h-screen
                   border-r border-slate-200 dark:border-zinc-900
-                  bg-white dark:bg-zinc-950 flex flex-col transition-colors">
+                  bg-white dark:bg-zinc-950 flex flex-col relative
+                  transition-[width] duration-300 ease-in-out">
 
-        <div class="h-14 shrink-0 flex items-center justify-center xl:justify-start gap-2.5
-                    px-2 xl:px-4 border-b border-slate-200 dark:border-zinc-900">
-            <div class="w-8 h-8 shrink-0 rounded-lg bg-gradient-to-br from-blue-500 to-indigo-600
-                        flex items-center justify-center">
-                <CalendarDaysIcon class="w-4 h-4 text-white" />
-            </div>
-            <div class="min-w-0 hidden xl:block">
-                <h1 class="text-sm font-semibold leading-tight">@L["layout.brand"]</h1>
-                <p class="text-[10px] text-slate-500 dark:text-zinc-500 leading-tight">@L["layout.brandSubtitle"]</p>
-            </div>
+        <div class="h-16 shrink-0 border-b border-slate-200 dark:border-zinc-900 w-full flex items-center transition-all duration-300
+                    @(_isCollapsed ? "justify-center px-0" : "justify-between px-4")">
+
+            @if (!_isCollapsed)
+            {
+                <div class="flex items-center gap-3 overflow-hidden">
+                    <div class="w-9 h-9 shrink-0 rounded-lg bg-gradient-to-br from-blue-500 to-indigo-600 flex items-center justify-center">
+                        <CalendarDaysIcon class="w-5 h-5 text-white" />
+                    </div>
+                    <div class="min-w-0">
+                        <h1 class="text-sm font-semibold leading-tight truncate">@L["layout.brand"]</h1>
+                        <p class="text-[10px] text-slate-500 dark:text-zinc-500 leading-tight truncate">@L["layout.brandSubtitle"]</p>
+                    </div>
+                </div>
+            }
+
+            <button @onclick="ToggleSidebar" class="w-10 h-10 shrink-0 flex items-center justify-center rounded-md hover:bg-slate-100 dark:hover:bg-zinc-800 text-slate-500 transition-all duration-300 focus:outline-none">
+                <svg class="w-5 h-5 transition-transform duration-300 @(_isCollapsed ? "rotate-180" : "")" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+                </svg>
+            </button>
         </div>
 
-        <NavMenu />
+        <NavMenu IsCollapsed="_isCollapsed" />
 
-        <div class="shrink-0 border-t border-slate-200 dark:border-zinc-900 p-2 xl:p-3 space-y-2">
+        <div class="shrink-0 border-t border-slate-200 dark:border-zinc-900 p-2 space-y-2 mt-auto w-full flex flex-col items-center">
+            @if (!_isCollapsed)
+            {
+                <div class="w-full flex items-center justify-between px-2">
+                    <span class="text-xs text-slate-500 dark:text-zinc-500">@L["layout.language"]</span>
+                    <LanguageSwitcher />
+                </div>
+                <div class="w-full flex items-center justify-between px-2">
+                    <span class="text-xs text-slate-500 dark:text-zinc-500">@L["layout.theme"]</span>
+                    <ThemeToggle />
+                </div>
+            }
+            else
+            {
+                <div class="w-full flex flex-col items-center gap-3 py-2">
+                    <LanguageSwitcher Compact="true" />
+                    <ThemeToggle Compact="true" />
+                </div>
+            }
 
-            <div class="hidden xl:flex items-center justify-between px-2">
-                <span class="text-xs text-slate-500 dark:text-zinc-500">@L["layout.language"]</span>
-                <LanguageSwitcher />
+            <div class="w-full flex @(_isCollapsed ? "justify-center" : "justify-start") mt-2">
+                <ProfileMenu IsCollapsed="_isCollapsed" />
             </div>
-
-            <div class="hidden xl:flex items-center justify-between px-2">
-                <span class="text-xs text-slate-500 dark:text-zinc-500">@L["layout.theme"]</span>
-                <ThemeToggle />
-            </div>
-
-            <div class="xl:hidden flex flex-col items-center gap-1 py-1">
-                <LanguageSwitcher Compact="true" />
-                <ThemeToggle Compact="true" />
-            </div>
-
-            <ProfileMenu />
         </div>
     </aside>
 
@@ -55,6 +72,13 @@
 </div>
 
 @code {
+    private bool _isCollapsed = false;
+
+    private void ToggleSidebar()
+    {
+        _isCollapsed = !_isCollapsed;
+    }
+
     protected override void OnInitialized()
     {
         L.OnChange += OnLanguageChanged;
