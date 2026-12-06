@@ -238,14 +238,18 @@ public static class Strings
 
             ["role.dispatcher"] = "Dispatcher",
             ["role.admin"] = "Administrator",
+            ["role.select"] = "Role",
 
             ["layout.brand"] = "ERS Student",
             ["layout.brandSubtitle"] = "My schedule",
 
             ["login.title"] = "Sign in to ERS", 
             ["login.subtitle"] = "Sign in to view your schedule",
+            ["login.roleModeHint"] = "Role selection is for preview only. Account verification will be connected later.",
             ["login.email"] = "Email",
+            ["login.emailPlaceholder"] = "name@college.ua",
             ["login.password"] = "Password",
+            ["login.passwordPlaceholder"] = "Enter password",
             ["login.submit"] = "Sign in",
             ["login.loading"] = "Signing in...",
             ["login.invalid"] = "Invalid email or password",
@@ -502,14 +506,18 @@ public static class Strings
 
             ["role.dispatcher"] = "Диспетчер",
             ["role.admin"] = "Адміністратор",
+            ["role.select"] = "Роль",
 
             ["layout.brand"] = "ERS Студент",
             ["layout.brandSubtitle"] = "Мій розклад",
 
             ["login.title"] = "Вхід до ERS",
             ["login.subtitle"] = "Увійдіть, щоб переглянути розклад",
+            ["login.roleModeHint"] = "Вибір ролі поки лише для попереднього перегляду. Перевірку облікового запису підключимо пізніше.",
             ["login.email"] = "Електронна пошта",
+            ["login.emailPlaceholder"] = "name@college.ua",
             ["login.password"] = "Пароль",
+            ["login.passwordPlaceholder"] = "Введіть пароль",
             ["login.submit"] = "Увійти",
             ["login.loading"] = "Вхід...",
             ["login.invalid"] = "Неправильна пошта або пароль",

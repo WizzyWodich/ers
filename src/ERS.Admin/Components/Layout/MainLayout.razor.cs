@@ -3,6 +3,8 @@ namespace ERS.Admin.Components.Layout;
 
 public partial class MainLayout
 {
+    [Inject] private AdminSessionService Session { get; set; } = default!;
+    [Inject] private NavigationManager Navigation { get; set; } = default!;
     private bool _isCollapsed = false;
 
     private void ToggleSidebar()
@@ -18,6 +20,13 @@ public partial class MainLayout
     protected override async Task OnAfterRenderAsync(bool firstRender)
     {
         if (!firstRender) return;
+
+        await Session.InitializeAsync();
+        if (!Session.IsAuthenticated)
+        {
+            Navigation.NavigateTo("/login", replace: true);
+            return;
+        }
 
         var stored = await JS.InvokeAsync<string?>("ersAdminTheme.getStored");
 

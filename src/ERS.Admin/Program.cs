@@ -12,6 +12,7 @@ builder.Services.AddScoped<FileSaver>();
 builder.Services.AddScoped<Localizer>();
 builder.Services.AddScoped<AdminSettingsService>();
 builder.Services.AddScoped<ThemePreferenceService>();
+builder.Services.AddScoped<AdminSessionService>();
 
 var app = builder.Build();
 

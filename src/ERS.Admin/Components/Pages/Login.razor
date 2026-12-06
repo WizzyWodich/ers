@@ -1,0 +1,113 @@
+@layout EmptyLayout
+@page "/login"
+@inject Localizer L
+@inject NavigationManager Navigation
+@inject AdminSessionService Session
+
+<PageTitle>@L["login.title"]</PageTitle>
+
+<div class="relative min-h-dvh min-h-screen flex items-start sm:items-center justify-center overflow-hidden py-20 sm:py-12
+            bg-slate-50 dark:bg-zinc-950 text-slate-900 dark:text-zinc-100 transition-colors duration-300">
+
+    <div class="absolute inset-0 overflow-hidden pointer-events-none">
+        <div class="absolute -top-[20%] -left-[10%] w-[50vw] h-[50vw] max-w-[800px] max-h-[800px]
+                    rounded-full bg-amber-200/50 dark:bg-amber-900/10 blur-[100px]"></div>
+    </div>
+
+    <div class="absolute top-3 right-3 z-20 flex items-center gap-1.5 sm:top-4 sm:right-4">
+        <div class="sm:hidden flex items-center gap-1">
+            <LanguageSwitcher Compact="true" />
+            <ThemeToggle Compact="true" />
+        </div>
+        <div class="hidden sm:flex items-center gap-2">
+            <LanguageSwitcher />
+            <ThemeToggle />
+        </div>
+    </div>
+
+    <main class="relative z-10 w-full max-w-[400px] px-4">
+        <div class="bg-white/85 dark:bg-zinc-900/85 backdrop-blur-sm
+                    border border-slate-200/80 dark:border-zinc-800
+                    rounded-2xl shadow-2xl shadow-amber-900/5 dark:shadow-black/40 p-6 sm:p-7
+                    transition-colors duration-300">
+            <div class="flex justify-center mb-4">
+                <div class="w-12 h-12 rounded-xl bg-blue-600 text-white flex items-center justify-center shadow-lg shadow-blue-500/30">
+                    <CalendarDaysIcon class="w-6 h-6 text-white" />
+                </div>
+            </div>
+
+            <div class="text-center mb-5">
+                <h1 class="text-[22px] font-semibold tracking-tight text-slate-900 dark:text-zinc-100 focus:outline-none">
+                    @L["login.title"]
+                </h1>
+                <p class="text-sm text-slate-500 dark:text-zinc-400 mt-1.5">
+                    @L["login.subtitle"]
+                </p>
+            </div>
+
+            <div class="space-y-3">
+                <div>
+                    <label class="block text-[13px] font-medium text-slate-700 dark:text-zinc-300 mb-1.5" for="login-email">
+                        @L["login.email"]
+                    </label>
+                    <input id="login-email" type="email" @bind="Email" autocomplete="username"
+                           placeholder="@L["login.emailPlaceholder"]"
+                           class="h-10 w-full rounded-lg border border-slate-300 dark:border-zinc-800
+                                  bg-slate-50 dark:bg-zinc-950 px-3 text-sm text-slate-900 dark:text-zinc-100
+                                  placeholder-slate-400 dark:placeholder-zinc-500 outline-none
+                                  focus:bg-white dark:focus:bg-zinc-900 focus:border-blue-500
+                                  focus:ring-1 focus:ring-blue-500 transition-colors" />
+                </div>
+
+                <div>
+                    <label class="block text-[13px] font-medium text-slate-700 dark:text-zinc-300 mb-1.5" for="login-password">
+                        @L["login.password"]
+                    </label>
+                    <input id="login-password" type="password" @bind="Password" autocomplete="current-password"
+                           placeholder="@L["login.passwordPlaceholder"]"
+                           class="h-10 w-full rounded-lg border border-slate-300 dark:border-zinc-800
+                                  bg-slate-50 dark:bg-zinc-950 px-3 text-sm text-slate-900 dark:text-zinc-100
+                                  placeholder-slate-400 dark:placeholder-zinc-500 outline-none
+                                  focus:bg-white dark:focus:bg-zinc-900 focus:border-blue-500
+                                  focus:ring-1 focus:ring-blue-500 transition-colors" />
+                </div>
+
+                <fieldset>
+                    <legend class="block text-[13px] font-medium text-slate-700 dark:text-zinc-300 mb-2">
+                        @L["role.select"]
+                    </legend>
+                    <div class="grid grid-cols-2 gap-2">
+                        <button type="button" @onclick="() => SetRole(AdminRole.Dispatcher)"
+                                class="h-10 rounded-lg border text-sm font-medium transition-all
+                                       @(Role == AdminRole.Dispatcher
+                                           ? "border-blue-500 bg-blue-500/10 text-blue-600 dark:text-blue-400"
+                                           : "border-slate-200 dark:border-zinc-800 text-slate-600 dark:text-zinc-400")">
+                            @L["role.dispatcher"]
+                        </button>
+                        <button type="button" @onclick="() => SetRole(AdminRole.Administrator)"
+                                class="h-10 rounded-lg border text-sm font-medium transition-all
+                                       @(Role == AdminRole.Administrator
+                                           ? "border-blue-500 bg-blue-500/10 text-blue-600 dark:text-blue-400"
+                                           : "border-slate-200 dark:border-zinc-800 text-slate-600 dark:text-zinc-400")">
+                            @L["role.admin"]
+                        </button>
+                    </div>
+                </fieldset>
+
+                <button type="button" @onclick="SignIn" disabled="@(!CanSignIn)"
+                        class="w-full h-10 mt-2 rounded-lg text-sm font-medium text-white
+                               bg-blue-600 hover:bg-blue-700 active:scale-[0.98]
+                           shadow-md shadow-blue-500/20 disabled:opacity-50
+                           disabled:cursor-not-allowed transition-all">
+                    @L["login.submit"]
+                </button>
+            </div>
+
+            <div class="mt-5 text-center pt-4 border-t border-slate-100 dark:border-zinc-800">
+                <p class="text-[13px] text-slate-500 dark:text-zinc-400">
+                    @L["login.roleModeHint"]
+                </p>
+            </div>
+        </div>
+    </main>
+</div>
