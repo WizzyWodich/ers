@@ -7,15 +7,14 @@
                     hover:bg-slate-100 dark:hover:bg-zinc-900
                     transition-colors cursor-pointer list-none
                     [&::-webkit-details-marker]:hidden">
-        <div class="w-8 h-8 shrink-0 rounded-full bg-gradient-to-br from-emerald-500 to-teal-600
-                    flex items-center justify-center text-[10px] font-semibold text-white">
-            ВП
+        <div class="w-8 h-8 shrink-0 rounded-full bg-slate-100 dark:bg-zinc-800
+                flex items-center justify-center text-slate-500 dark:text-zinc-400">
+            <UserIcon class="w-4 h-4" />
         </div>
         @if (!IsCollapsed)
         {
             <div class="min-w-0 flex-1 text-left">
-                <p class="text-xs font-medium truncate">Волков Павел</p>
-                <p class="text-[10px] text-slate-500 dark:text-zinc-500 truncate">pavel@college.ua</p>
+                <p class="text-xs font-medium truncate">@L["role.dispatcher"]</p>
             </div>
             <ChevronDownIcon class="w-3.5 h-3.5 shrink-0 text-slate-400 dark:text-zinc-500 transition-transform duration-200 group-open:rotate-180" />
         }
@@ -34,13 +33,11 @@
         <!-- Шапка меню -->
         <div class="px-4 py-3 border-b border-slate-100 dark:border-zinc-800">
             <div class="flex items-start gap-3">
-                <div class="w-10 h-10 shrink-0 rounded-full bg-gradient-to-br from-emerald-500 to-teal-600
-                            flex items-center justify-center text-xs font-semibold text-white">
-                    ВП
+                <div class="w-10 h-10 shrink-0 rounded-full bg-slate-100 dark:bg-zinc-800
+                        flex items-center justify-center text-slate-500 dark:text-zinc-400">
+                    <UserIcon class="w-5 h-5" />
                 </div>
                 <div class="min-w-0 flex-1">
-                    <p class="text-sm font-semibold truncate">Волков Павел</p>
-                    <p class="text-xs text-slate-500 dark:text-zinc-500 truncate">pavel@college.ua</p>
                     <span class="inline-flex items-center gap-1 mt-1.5 px-1.5 py-0.5 rounded
                                  bg-blue-500/10 text-blue-600 dark:text-blue-400
                                  text-[10px] font-medium uppercase tracking-wider">
@@ -87,12 +84,3 @@
         </div>
     </div>
 </details>
-
-@code {
-    [Parameter] public bool IsCollapsed { get; set; }
-
-    private void OpenSettings()
-    {
-        Navigation.NavigateTo("/settings");
-    }
-}

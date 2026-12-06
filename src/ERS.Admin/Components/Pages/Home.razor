@@ -1,4 +1,4 @@
-﻿@page "/"
+@page "/"
 @inject Localizer L
 
 <PageTitle>@L["home.title"]</PageTitle>
@@ -79,39 +79,9 @@
                     </div>
 
                     <p class="text-sm font-medium text-slate-900 dark:text-zinc-100 truncate">@g.DisplayName</p>
-                    <p class="text-[11px] text-slate-500 dark:text-zinc-500 mt-0.5 truncate">@g.Specialty</p>
+                    <p class="text-[11px] text-slate-500 dark:text-zinc-500 mt-0.5 truncate">@g.Course</p>
                 </a>
             }
         </div>
     }
 </div>
-
-@code {
-    private sealed record GroupMock(string Id, string DisplayName, int Course, string Specialty);
-
-    private string search = "";
-
-    private List<GroupMock> Groups { get; } = new()
-    {
-        new("k21", "К-21", 2, "Комп'ютерні системи"),
-        new("k22", "К-22", 2, "Комп'ютерні системи"),
-        new("k41", "К-41", 4, "Комп'ютерні системи"),
-        new("b31", "Б-31", 3, "Бухгалтерський облік"),
-        new("b32", "Б-32", 3, "Бухгалтерський облік"),
-        new("p41", "П-41", 4, "Програмування"),
-        new("ag11", "Аг-11", 1, "Агрономія"),
-        new("ag21", "Аг-21", 2, "Агрономія"),
-        new("d11", "Д-11", 1, "Дизайн"),
-        new("d21", "Д-21", 2, "Дизайн"),
-        new("e31", "Е-31", 3, "Економіка"),
-        new("e32", "Е-32", 3, "Економіка"),
-    };
-
-    private List<GroupMock> FilteredGroups =>
-        string.IsNullOrWhiteSpace(search)
-            ? Groups
-            : Groups.Where(g =>
-                g.DisplayName.Contains(search, StringComparison.OrdinalIgnoreCase)
-                || g.Specialty.Contains(search, StringComparison.OrdinalIgnoreCase))
-              .ToList();
-}

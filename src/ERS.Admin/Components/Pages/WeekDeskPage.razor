@@ -11,8 +11,7 @@
         <div>
             <h1 class="text-2xl font-semibold tracking-tight">@L["weekDesk.title"]</h1>
             <p class="text-sm text-slate-500 dark:text-zinc-500 mt-1">
-                @PackageTitle
-                · <span class="tabular-nums">@TotalCount</span> @L["weekDesk.overrides"]
+                <span class="tabular-nums">@TotalCount</span> @L["weekDesk.overrides"]
                 · <span class="tabular-nums">@GroupCount</span> @L["weekDesk.groups"]
             </p>
         </div>
@@ -38,18 +37,28 @@
         </div>
     </div>
 
-    <div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-3">
-        @foreach (var col in Columns)
-        {
-            <DayColumn Day="col.Day"
-                       DayOfWeek="col.DayOfWeek"
-                       Items="col.Items"
-                       OnAdd="() => AddOverride(col.Day)"
-                       OnRemove="(id) => RemoveOverride(id)"
-                       OnDuplicate="(item) => DuplicateOverride(item, col.Day)"
-                       OnCopyDay="() => CopyDay(col.Day)" />
-        }
-    </div>
+    @if (Columns.Count == 0)
+    {
+        <div class="rounded-xl border border-dashed border-slate-300 dark:border-zinc-800
+                    bg-white dark:bg-zinc-900/20 p-12 text-center">
+            <p class="text-sm text-slate-500 dark:text-zinc-500">@L["common.empty"]</p>
+        </div>
+    }
+    else
+    {
+        <div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-3">
+            @foreach (var col in Columns)
+            {
+                <DayColumn Day="col.Day"
+                           DayOfWeek="col.DayOfWeek"
+                           Items="col.Items"
+                           OnAdd="() => AddOverride(col.Day)"
+                           OnRemove="(id) => RemoveOverride(id)"
+                           OnDuplicate="(item) => DuplicateOverride(item, col.Day)"
+                           OnCopyDay="() => CopyDay(col.Day)" />
+            }
+        </div>
+    }
 
     @if (TotalCount > 0)
     {
@@ -63,86 +72,3 @@
 </div>
 
 <OverrideModal IsOpen="showModal" OnClose="CloseModal" PreDate="modalDate" />
-
-@code {
-    public sealed record OverrideItem(string Id, string Group, string Pairs, string Action, string Target, string? Reason);
-
-    public sealed record DayColumnItem(DateOnly Day, string DayOfWeek, List<OverrideItem> Items);
-
-    private bool showModal;
-    private DateOnly modalDate = DateOnly.FromDateTime(DateTime.Today);
-
-    private string PackageTitle { get; } = "Зміни з 21 по 25 квітня 2025";
-
-    private List<DayColumnItem> Columns { get; } = new()
-    {
-        new(new DateOnly(2025, 4, 21), "ПН 21.04", new()
-        {
-            new("1", "К-41", "3-5", "Практика",   "Тітянкин С.С.", null),
-            new("2", "К-31", "1",   "Опер. системы", "Тітянкин С.С.", null),
-        }),
-        new(new DateOnly(2025, 4, 22), "ВТ 22.04", new()
-        {
-            new("3", "К-41", "3-5", "Практика", "Тітянкин С.С.", null),
-            new("4", "К-31", "1",   "Опер. системы", "Тітянкин С.С.", null),
-        }),
-        new(new DateOnly(2025, 4, 23), "СР 23.04", new()
-        {
-            new("5", "К-41", "3-5", "Практика", "Тітянкин С.С.", null),
-            new("6", "К-31", "1",   "Опер. системы", "Тітянкин С.С.", null),
-        }),
-        new(new DateOnly(2025, 4, 24), "ЧТ 24.04", new()
-        {
-            new("7", "К-41", "3-5", "Практика", "Тітянкин С.С.", null),
-        }),
-        new(new DateOnly(2025, 4, 25), "ПТ 25.04", new()
-        {
-            new("8", "К-41", "3-5", "Практика", "Тітянкин С.С.", null),
-        }),
-    };
-
-    private int TotalCount => Columns.Sum(c => c.Items.Count);
-    private int GroupCount => Columns.SelectMany(c => c.Items).Select(i => i.Group).Distinct().Count();
-
-    private void AddOverride(DateOnly date)
-    {
-        modalDate = date;
-        showModal = true;
-    }
-
-    private void CloseModal() => showModal = false;
-
-    private void RemoveOverride(string id)
-    {
-        foreach (var col in Columns)
-        {
-            col.Items.RemoveAll(i => i.Id == id);
-        }
-    }
-
-    private void DuplicateOverride(OverrideItem item, DateOnly fromDay)
-    {
-        var nextId = Guid.NewGuid().ToString("N")[..8];
-        foreach (var col in Columns.Where(c => c.Day != fromDay))
-        {
-            col.Items.Add(item with { Id = nextId + col.Day.Day });
-        }
-    }
-
-    private void CopyDay(DateOnly fromDay)
-    {
-        var source = Columns.FirstOrDefault(c => c.Day == fromDay);
-        if (source is null) return;
-
-        foreach (var col in Columns.Where(c => c.Day != fromDay))
-        {
-            col.Items.Clear();
-            foreach (var item in source.Items)
-            {
-                col.Items.Add(item with { Id = Guid.NewGuid().ToString("N")[..8] });
-            }
-        }
-    }
-
-    private void PublishAll() { }
-}

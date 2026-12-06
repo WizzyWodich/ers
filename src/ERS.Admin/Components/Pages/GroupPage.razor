@@ -2,8 +2,17 @@
 @using ERS.Admin.Components.Group
 @inject Localizer L
 
-<PageTitle>@L["nav.schedule"] — @currentGroup.DisplayName</PageTitle>
+<PageTitle>@L["nav.schedule"]@(currentGroup is null ? "" : $" — {currentGroup.DisplayName}")</PageTitle>
 
+@if (currentGroup is null)
+{
+    <div class="p-6 lg:p-8">
+        <h1 class="text-2xl font-semibold tracking-tight">@L["nav.schedule"]</h1>
+        <p class="text-sm text-slate-500 dark:text-zinc-500 mt-1">@L["common.empty"]</p>
+    </div>
+}
+else
+{
 <div class="p-6 lg:p-8">
 
     <div class="flex items-center gap-2 text-sm text-slate-500 dark:text-zinc-500 mb-4">
@@ -63,39 +72,10 @@
                 <BellScheduleCard />
             </div>
 
-            <ScheduleTable>
-                <ScheduleRow Start="08:00" End="09:20"
-                             Subject="Програмування"
-                             Teacher="Петров І.С."
-                             Room="301"
-                             Status="Normal" />
-
-                <BreakRow Time="09:20–09:30" Duration="10" Type="Small" />
-
-                <ScheduleRow Start="09:30" End="10:50"
-                             Subject="Математика"
-                             Teacher="Сидоров О.В."
-                             OldTeacher="Петров І.С."
-                             Room="302"
-                             Status="Substituted"
-                             IsDraft="true" />
-
-                <BreakRow Time="10:50–11:40" Duration="50" Type="Big" />
-
-                <ScheduleRow Start="11:40" End="13:00"
-                             Subject="Фізкультура"
-                             Teacher="Іванов П.П."
-                             Room="Спортзал"
-                             Status="Normal"
-                             IsDraft="true" />
-
-                <ScheduleRow Start="13:10" End="14:30"
-                             Subject="Історія"
-                             Teacher="Кузнєцова М.І."
-                             Room="305"
-                             Status="Cancelled"
-                             IsDraft="true" />
-            </ScheduleTable>
+            <div class="rounded-xl border border-dashed border-slate-300 dark:border-zinc-800
+                        bg-white dark:bg-zinc-900/20 p-12 text-center">
+                <p class="text-sm text-slate-500 dark:text-zinc-500">@L["common.empty"]</p>
+            </div>
         </div>
 
         <aside class="hidden xl:block space-y-4">
@@ -105,69 +85,7 @@
                 <h3 class="text-[10px] font-semibold text-slate-500 dark:text-zinc-500 uppercase tracking-wider mb-3">
                     @L["group.about"]
                 </h3>
-                <div class="space-y-2.5">
-                    <div class="flex items-center justify-between gap-2">
-                        <span class="text-xs text-slate-500 dark:text-zinc-400">@L["group.specialty"]</span>
-                        <span class="text-xs font-medium text-right truncate">@currentGroup.Specialty</span>
-                    </div>
-                    <div class="flex items-center justify-between">
-                        <span class="text-xs text-slate-500 dark:text-zinc-400">@L["group.course"]</span>
-                        <span class="text-xs font-medium">2</span>
-                    </div>
-                    <div class="flex items-center justify-between">
-                        <span class="text-xs text-slate-500 dark:text-zinc-400">@L["group.students"]</span>
-                        <span class="text-xs font-medium tabular-nums">24</span>
-                    </div>
-                </div>
-            </div>
-
-            <div class="rounded-xl border border-slate-200 dark:border-zinc-800
-                        bg-white dark:bg-zinc-900/40 p-4">
-                <h3 class="text-[10px] font-semibold text-slate-500 dark:text-zinc-500 uppercase tracking-wider mb-3">
-                    @L["group.today"]
-                </h3>
-                <div class="space-y-2.5">
-                    <div class="flex items-center justify-between">
-                        <span class="text-xs text-slate-500 dark:text-zinc-400">@L["group.pairs"]</span>
-                        <span class="text-sm font-semibold tabular-nums">4</span>
-                    </div>
-                    <div class="flex items-center justify-between">
-                        <span class="text-xs text-slate-500 dark:text-zinc-400">@L["group.start"]</span>
-                        <span class="text-sm font-semibold font-mono tabular-nums">08:00</span>
-                    </div>
-                    <div class="flex items-center justify-between">
-                        <span class="text-xs text-slate-500 dark:text-zinc-400">@L["group.end"]</span>
-                        <span class="text-sm font-semibold font-mono tabular-nums">14:30</span>
-                    </div>
-
-                    <div class="border-t border-slate-100 dark:border-zinc-800 pt-2.5 mt-1"></div>
-
-                    <div class="flex items-center justify-between">
-                        <span class="text-xs text-slate-500 dark:text-zinc-400">@L["group.substitutions"]</span>
-                        <span class="text-sm font-semibold tabular-nums text-amber-600 dark:text-amber-400">1</span>
-                    </div>
-                    <div class="flex items-center justify-between">
-                        <span class="text-xs text-slate-500 dark:text-zinc-400">@L["group.cancelled"]</span>
-                        <span class="text-sm font-semibold tabular-nums text-red-600 dark:text-red-400">1</span>
-                    </div>
-                </div>
-            </div>
-
-            <div class="rounded-xl border border-slate-200 dark:border-zinc-800
-                        bg-white dark:bg-zinc-900/40 p-4">
-                <h3 class="text-[10px] font-semibold text-slate-500 dark:text-zinc-500 uppercase tracking-wider mb-3">
-                    @L["group.curator"]
-                </h3>
-                <div class="flex items-center gap-3">
-                    <div class="w-9 h-9 rounded-full bg-gradient-to-br from-violet-500 to-purple-600
-                                flex items-center justify-center text-xs font-semibold text-white shrink-0">
-                        КМ
-                    </div>
-                    <div class="min-w-0">
-                        <p class="text-sm font-medium truncate">Кузнєцова М.І.</p>
-                        <p class="text-[11px] text-slate-500 dark:text-zinc-500 truncate">kuznetsova@college.ua</p>
-                    </div>
-                </div>
+                <p class="text-sm text-slate-500 dark:text-zinc-500">@L["common.empty"]</p>
             </div>
 
             <div class="rounded-xl border border-slate-200 dark:border-zinc-800
@@ -194,48 +112,4 @@
 <OverrideModal IsOpen="showOverrideModal"
                OnClose="() => showOverrideModal = false"
                PreGroupId="@Id" />
-
-@code {
-    [Parameter] public string Id { get; set; } = "";
-
-    private bool showMonth;
-    private bool showOverrideModal;
-
-    private GroupSwitcher.GroupItem currentGroup = default!;
-
-    private DateOnly currentDate = DateOnly.FromDateTime(DateTime.Today);
-
-    private List<GroupSwitcher.GroupItem> Groups { get; } = new()
-    {
-        new("k21", "К-21", "Комп'ютерні системи"),
-        new("k22", "К-22", "Комп'ютерні системи"),
-        new("k41", "К-41", "Комп'ютерні системи"),
-        new("b31", "Б-31", "Бухгалтерський облік"),
-        new("b32", "Б-32", "Бухгалтерський облік"),
-        new("p41", "П-41", "Програмування"),
-        new("ag11", "Аг-11", "Агрономія"),
-        new("ag21", "Аг-21", "Агрономія"),
-        new("d11", "Д-11", "Дизайн"),
-        new("d21", "Д-21", "Дизайн"),
-        new("e31", "Е-31", "Економіка"),
-        new("e32", "Е-32", "Економіка"),
-    };
-
-    private string DayOfWeekLabel => L.DayOfWeekFull(currentDate.DayOfWeek);
-    private string DateLabel => $"{currentDate.Day} {L.MonthName(currentDate.Month)} {currentDate.Year}";
-
-    protected override void OnParametersSet()
-    {
-        currentGroup = Groups.FirstOrDefault(g => g.Id == Id) ?? Groups[0];
-    }
-
-    private void ToggleCalendar(bool month) => showMonth = month;
-
-    private int DraftCountForGroup => 3;
-
-    private void PublishGroupDrafts() { }
-    private void SelectDate(DateOnly date) { currentDate = date; }
-    private void PrevDay() { currentDate = currentDate.AddDays(-1); }
-    private void GoToday() { currentDate = DateOnly.FromDateTime(DateTime.Today); }
-    private void NextDay() { currentDate = currentDate.AddDays(1); }
 }

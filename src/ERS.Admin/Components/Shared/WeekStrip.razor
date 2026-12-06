@@ -32,18 +32,3 @@
         </button>
     }
 </div>
-
-@code {
-    [Parameter] public EventCallback<DateOnly> OnDayClick { get; set; }
-    [Parameter] public DateOnly SelectedDate { get; set; }
-
-    private DateOnly Today { get; } = new(2025, 10, 14);
-
-    private List<DateOnly> Days { get; } = BuildWeek();
-
-    private static List<DateOnly> BuildWeek()
-    {
-        var monday = new DateOnly(2025, 10, 13);
-        return Enumerable.Range(0, 7).Select(i => monday.AddDays(i)).ToList();
-    }
-}

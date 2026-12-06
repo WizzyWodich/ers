@@ -37,12 +37,3 @@
         <ChevronRightIcon class="w-4 h-4" />
     </button>
 </div>
-
-@code {
-    [Parameter, EditorRequired] public string DayOfWeek { get; set; } = "";
-    [Parameter, EditorRequired] public string DateLabel { get; set; } = "";
-
-    [Parameter] public EventCallback OnPrev { get; set; }
-    [Parameter] public EventCallback OnToday { get; set; }
-    [Parameter] public EventCallback OnNext { get; set; }
-}

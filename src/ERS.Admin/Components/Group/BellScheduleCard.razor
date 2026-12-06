@@ -9,6 +9,12 @@
         </h3>
     </div>
 
+    @if (Sectors.Count == 0)
+    {
+        <p class="px-4 py-3 text-sm text-slate-500 dark:text-zinc-500">@L["common.empty"]</p>
+    }
+    else
+    {
     <div class="divide-y divide-slate-100 dark:divide-zinc-800/60">
 
         @foreach (var sector in Sectors)
@@ -61,24 +67,5 @@
             }
         }
     </div>
+    }
 </div>
-
-@code {
-    private sealed record Sector(
-        string Type,
-        int Number,
-        string Start,
-        string End,
-        int Duration);
-
-    private List<Sector> Sectors { get; } = new()
-    {
-        new("Pair",     1, "08:00", "09:20", 0),
-        new("Break",    0, "09:20", "09:30", 10),
-        new("Pair",     2, "09:30", "10:50", 0),
-        new("BigBreak", 0, "10:50", "11:40", 50),
-        new("Pair",     3, "11:40", "13:00", 0),
-        new("Break",    0, "13:00", "13:10", 10),
-        new("Pair",     4, "13:10", "14:30", 0),
-    };
-}

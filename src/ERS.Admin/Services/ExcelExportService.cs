@@ -18,10 +18,10 @@ public sealed class ExcelExportService
 
     private static readonly string[] Types = { "Отмена", "Замена", "Перенос", "Добавление", "Свободный день" };
     private static readonly string[] ChangeTypes = { "Преподаватель", "Предмет", "Аудитория" };
-    private static readonly string[] KnownGroups = { "К-21", "К-22", "К-41", "Б-31", "Б-32", "П-41", "Аг-11", "Аг-21", "Д-11", "Д-21", "Е-31", "Е-32" };
-    private static readonly string[] KnownTeachers = { "Петров И.С.", "Сидоров А.В.", "Иванов П.П.", "Кузнецова М.И.", "Смирнов Д.А.", "Тітянкин С.С." };
-    private static readonly string[] KnownSubjects = { "Программирование", "Математика", "Физкультура", "История", "ОБЖ", "Практика", "Опер. системы" };
-    private static readonly string[] KnownRooms = { "301", "302", "305", "Спортзал" };
+    private static readonly string[] KnownGroups = Array.Empty<string>();
+    private static readonly string[] KnownTeachers = Array.Empty<string>();
+    private static readonly string[] KnownSubjects = Array.Empty<string>();
+    private static readonly string[] KnownRooms = Array.Empty<string>();
 
     private const string RefsSheetName = "Справочники";
     private const string FontName = "Times New Roman";
@@ -48,22 +48,11 @@ public sealed class ExcelExportService
     {
         using var workbook = new XLWorkbook();
 
-        var examples = new List<OverrideRow>
-        {
-            // Замена препода
-            new("К-41", new DateOnly(2025, 4, 21), "3-5", "Substituted", "Преподаватель",
-                "Практика", "Петров И.С.", "Тітянкин С.С.", "Петров И.С.", "Курсы повышения"),
-            // Замена предмета
-            new("К-31", new DateOnly(2025, 4, 21), "1", "Substituted", "Предмет",
-                "Опер. системы", "Хамцов А.В.", "Опер. системы", "Практика", "По приказу"),
-            // Отмена
-            new("Б-31", new DateOnly(2025, 4, 22), "2", "Cancelled", null,
-                "Математика", "Сидоров А.В.", null, null, "Аудитория занята"),
-        };
+        var examples = new List<OverrideRow>();
 
         BuildRefsSheet(workbook);
         BuildDataSheet(workbook, examples, "Шаблон замен", isTemplate: true);
-        BuildPrintSheet(workbook, examples, "Пример (удалите перед заполнением)");
+        BuildPrintSheet(workbook, examples, "Шаблон замен");
 
         workbook.Worksheet(RefsSheetName).Hide();
 
